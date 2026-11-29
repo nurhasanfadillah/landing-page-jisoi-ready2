@@ -1,7 +1,7 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --fetch-retries=6 --fetch-retry-mintimeout=20000 --fetch-timeout=120000
 COPY . .
 RUN npm run build
 
